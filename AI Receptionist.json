@@ -1,0 +1,197 @@
+{
+  "name": "AI Receptionist",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        0
+      ],
+      "id": "5d4d427d-cbd0-43a7-afa9-7a8b220d71a2",
+      "name": "When chat message received",
+      "webhookId": "a57c5281-ff53-492f-893b-636242730608"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        280,
+        0
+      ],
+      "id": "a2935d0e-d42e-43be-8e5a-825d27761f27",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-safeguard-20b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        224,
+        224
+      ],
+      "id": "d34e4532-6330-43d2-b4f0-5213b8cc95be",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "g1p4kWWqYhKR6lvH",
+          "name": "Groq account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "contextWindowLength": 10
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        352,
+        224
+      ],
+      "id": "a80398c3-e8f2-463b-b7b4-5ce8f402dd4d",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1mai-i2UhmBRZVTL8uDXDZf6PvNi2hxYSbzIartcgibs",
+          "mode": "list",
+          "cachedResultName": "Training_Center_DB",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1mai-i2UhmBRZVTL8uDXDZf6PvNi2hxYSbzIartcgibs/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Courses",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1mai-i2UhmBRZVTL8uDXDZf6PvNi2hxYSbzIartcgibs/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        688,
+        0
+      ],
+      "id": "80f34992-51d9-4360-ac9d-4271b88403a4",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "pY5Wtm5E10fve9C1",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('To', ``, 'string') }}",
+        "subject": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Subject', ``, 'string') }}",
+        "message": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Message', ``, 'string') }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmailTool",
+      "typeVersion": 2.2,
+      "position": [
+        480,
+        224
+      ],
+      "id": "4d2a93b1-690b-49db-bded-2f2fb3044db4",
+      "name": "Send a message in Gmail",
+      "webhookId": "e9077bad-ed9c-4220-838a-6d0877055ebf",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "88zizFuJdur3MhwR",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        []
+      ]
+    },
+    "Send a message in Gmail": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "3be3ad14-6d13-4170-8a30-d92c7c0776be",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "7d357400243297b13770c2530bc16c1484ad51bdf905f0386ec036deb2b7a465"
+  },
+  "id": "9YR95O1maXFUeUOl",
+  "tags": []
+}
